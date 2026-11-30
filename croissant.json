@@ -1,0 +1,2057 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "samplingRate": "cr:samplingRate",
+    "equivalentProperty": "cr:equivalentProperty"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "xc-bold-argentina",
+  "alternateName": "xeno-canto x BOLD, Argentina: linked bird sound and DNA-barcode records (v0.1)",
+  "description": "Integration dataset linking xeno-canto bird sound recordings from Argentina with BOLD DNA-barcode records (via GBIF) of the same species, BIN, haplotype or specimen. Tables of recordings, BOLD records (with COI sequences where available), taxa (with BIN placement under the Catalogue of Life XR), typed pairs with alignment levels and continuous distance/time, site-level evidence, geographic splits and QC issues. Audio is referenced by URL; embeddings (Perch v2 for audio, DNABERT-S for DNA) are produced by the included scripts.",
+  "version": "0.1.0",
+  "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://www.gbif.org/",
+  "datePublished": "2026-11-28",
+  "creator": {
+    "@type": "Organization",
+    "name": "Naturalis Biodiversity Center"
+  },
+  "keywords": [
+    "bioacoustics",
+    "DNA barcoding",
+    "BOLD",
+    "xeno-canto",
+    "GBIF",
+    "multimodal",
+    "record linkage",
+    "birds",
+    "Argentina"
+  ],
+  "citeAs": "Built from GBIF downloads https://doi.org/10.15468/dl.nwn6uw, https://doi.org/10.15468/dl.m2gawa; source datasets xeno-canto (https://doi.org/10.15468/qv0ksn) and iBOL (https://doi.org/10.15468/inygc6).",
+  "isBasedOn": [
+    "https://doi.org/10.15468/dl.nwn6uw",
+    "https://doi.org/10.15468/dl.m2gawa"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "recordings-file",
+      "name": "recordings.parquet",
+      "contentUrl": "data/recordings.parquet",
+      "encodingFormat": "application/x-parquet",
+      "sha256": "4b361adc29805ea0bc2916448f98ab3b5674d07519d54ea907a75bec363d1663",
+      "contentSize": "972432 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "sequences-file",
+      "name": "sequences.parquet",
+      "contentUrl": "data/sequences.parquet",
+      "encodingFormat": "application/x-parquet",
+      "sha256": "6d0f0c88b8b5052b29027dba4f92388292845a53daaef41d41683466edd1c3c8",
+      "contentSize": "556493 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "taxa-file",
+      "name": "taxa.parquet",
+      "contentUrl": "data/taxa.parquet",
+      "encodingFormat": "application/x-parquet",
+      "sha256": "d1490f5faa069bdea55ecea1bc3c58d264eb8ab5bc089b7ed42f4c1c5ca64b56",
+      "contentSize": "49143 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "pairs-file",
+      "name": "pairs.parquet",
+      "contentUrl": "data/pairs.parquet",
+      "encodingFormat": "application/x-parquet",
+      "sha256": "cbb12bf0b42afd8618752d150d5a1848544865aad30fcfe8d465990ffa38e11d",
+      "contentSize": "944635 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "site_evidence-file",
+      "name": "site_evidence.parquet",
+      "contentUrl": "data/site_evidence.parquet",
+      "encodingFormat": "application/x-parquet",
+      "sha256": "35002328972b6fc3e86333ae51bd3a93cf7f4c64289b5c310cbf10902f2143bb",
+      "contentSize": "52335 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "splits-file",
+      "name": "splits.parquet",
+      "contentUrl": "data/splits.parquet",
+      "encodingFormat": "application/x-parquet",
+      "sha256": "9566847a9548a4eda8dd48007d7e6d2999d4d68f6ded06af78ca687d20afc9e6",
+      "contentSize": "68109 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "qc_issues-file",
+      "name": "qc_issues.parquet",
+      "contentUrl": "data/qc_issues.parquet",
+      "encodingFormat": "application/x-parquet",
+      "sha256": "0e07d14dc4a1a40663b34a2c819fd31550c081d71b95089838ba79b3f45ac1fd",
+      "contentSize": "3004 B"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "recordings",
+      "name": "recordings",
+      "description": "xeno-canto recordings in Argentina (one row per recording); audio and spectrogram by URL.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/record_id",
+          "name": "record_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "record_id"
+            }
+          },
+          "description": "Stable id 'xc:<catalogNumber>'."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/gbif_id",
+          "name": "gbif_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "gbif_id"
+            }
+          },
+          "description": "GBIF occurrence key."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/catalog_number",
+          "name": "catalog_number",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "catalog_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/occurrence_id",
+          "name": "occurrence_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "occurrence_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/dataset_key",
+          "name": "dataset_key",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "dataset_key"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/event_date",
+          "name": "event_date",
+          "dataType": "sc:Date",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "event_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/event_time",
+          "name": "event_time",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "event_time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/year",
+          "name": "year",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "year"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/lat",
+          "name": "lat",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "lat"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/lon",
+          "name": "lon",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "lon"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/coord_uncertainty_m",
+          "name": "coord_uncertainty_m",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "coord_uncertainty_m"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/country_code",
+          "name": "country_code",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "country_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/state_province",
+          "name": "state_province",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "state_province"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/locality",
+          "name": "locality",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "locality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/taxon_key",
+          "name": "taxon_key",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "taxon_key"
+            }
+          },
+          "description": "Most specific COL XR key (a BIN key 'BOLD.XXX0000' for BOLD records)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/species_key",
+          "name": "species_key",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "species_key"
+            }
+          },
+          "description": "Catalogue of Life XR species key (as interpreted by GBIF)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/species",
+          "name": "species",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "species"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/genus",
+          "name": "genus",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "genus"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/family",
+          "name": "family",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "family"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/scientific_name",
+          "name": "scientific_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "scientific_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/taxon_rank",
+          "name": "taxon_rank",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "taxon_rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/vernacular_name",
+          "name": "vernacular_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "vernacular_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/recorded_by",
+          "name": "recorded_by",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "recorded_by"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/sex",
+          "name": "sex",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "sex"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/life_stage",
+          "name": "life_stage",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "life_stage"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/sound_type",
+          "name": "sound_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "sound_type"
+            }
+          },
+          "description": "xeno-canto sound type (song, call, ...)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/recording_device",
+          "name": "recording_device",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "recording_device"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/microphone",
+          "name": "microphone",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "microphone"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/background_species",
+          "name": "background_species",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "background_species"
+            }
+          },
+          "description": "Other species audible in the recording (xeno-canto 'also' field), semicolon/comma separated."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/audio_url",
+          "name": "audio_url",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "audio_url"
+            }
+          },
+          "description": "xeno-canto audio file URL."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/audio_format",
+          "name": "audio_format",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "audio_format"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/audio_license",
+          "name": "audio_license",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "audio_license"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/spectrogram_url",
+          "name": "spectrogram_url",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "spectrogram_url"
+            }
+          },
+          "description": "xeno-canto spectrogram image URL."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/record_license",
+          "name": "record_license",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "record_license"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/training_use",
+          "name": "training_use",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "training_use"
+            }
+          },
+          "description": "Derived from the licence: allowed | allowed with attribution | non-commercial research only | not cleared | check terms."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/split_cell",
+          "name": "split_cell",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "split_cell"
+            }
+          },
+          "description": "2-degree cell id used for the split."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/split",
+          "name": "split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "split"
+            }
+          },
+          "description": "train | val | test | unassigned (no coordinates)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/session_id",
+          "name": "session_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "session_id"
+            }
+          },
+          "description": "Hash of recordist + date + ~1 km cell: recordings made together."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/xc_url",
+          "name": "xc_url",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "xc_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "recordings/gbif_url",
+          "name": "gbif_url",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "recordings-file"
+            },
+            "extract": {
+              "column": "gbif_url"
+            }
+          },
+          "description": "GBIF occurrence page."
+        }
+      ],
+      "key": {
+        "@id": "recordings/record_id"
+      }
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "sequences",
+      "name": "sequences",
+      "description": "BOLD records near Argentina (one row per BOLD process ID); one sequence per record (COI-5P preferred) where the download carried it (has_sequence).",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/sequence_id",
+          "name": "sequence_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "sequence_id"
+            }
+          },
+          "description": "Stable id 'bold:<processid>'."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/gbif_id",
+          "name": "gbif_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "gbif_id"
+            }
+          },
+          "description": "GBIF occurrence key."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/process_id",
+          "name": "process_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "process_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/bin",
+          "name": "bin",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "bin"
+            }
+          },
+          "description": "BOLD BIN (BOLD:XXX0000)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/taxon_key",
+          "name": "taxon_key",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "taxon_key"
+            }
+          },
+          "description": "Most specific COL XR key (a BIN key 'BOLD.XXX0000' for BOLD records)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/species_key",
+          "name": "species_key",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "species_key"
+            }
+          },
+          "description": "Catalogue of Life XR species key (as interpreted by GBIF)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/species",
+          "name": "species",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "species"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/genus",
+          "name": "genus",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "genus"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/family",
+          "name": "family",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "family"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/verbatim_identification",
+          "name": "verbatim_identification",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "verbatim_identification"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/name_species",
+          "name": "name_species",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "name_species"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/bin_above_species",
+          "name": "bin_above_species",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "bin_above_species"
+            }
+          },
+          "description": "True when COL XR places this BIN above species level (species_key is null)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/institution",
+          "name": "institution",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "institution"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/catalog_number",
+          "name": "catalog_number",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "catalog_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/field_number",
+          "name": "field_number",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "field_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/basis_of_record",
+          "name": "basis_of_record",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "basis_of_record"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/disposition",
+          "name": "disposition",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "disposition"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/event_date",
+          "name": "event_date",
+          "dataType": "sc:Date",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "event_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/year",
+          "name": "year",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "year"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/lat",
+          "name": "lat",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "lat"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/lon",
+          "name": "lon",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "lon"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/coord_uncertainty_m",
+          "name": "coord_uncertainty_m",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "coord_uncertainty_m"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/country_code",
+          "name": "country_code",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "country_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/state_province",
+          "name": "state_province",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "state_province"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/locality",
+          "name": "locality",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "locality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/recorded_by",
+          "name": "recorded_by",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "recorded_by"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/marker",
+          "name": "marker",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "marker"
+            }
+          },
+          "description": "Marker of the selected sequence (COI-5P preferred when a record carries several)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/n_markers",
+          "name": "n_markers",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "n_markers"
+            }
+          },
+          "description": "Number of marker sequences the record carries in the download."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/sequence",
+          "name": "sequence",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "sequence"
+            }
+          },
+          "description": "Cleaned COI sequence: upper-case, gaps/whitespace removed, end Ns trimmed."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/seq_md5",
+          "name": "seq_md5",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "seq_md5"
+            }
+          },
+          "description": "MD5 of the cleaned sequence (reproduces GBIF nucleotideSequenceID)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/seq_len",
+          "name": "seq_len",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "seq_len"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/genbank",
+          "name": "genbank",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "genbank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/record_license",
+          "name": "record_license",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "record_license"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/training_use",
+          "name": "training_use",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "training_use"
+            }
+          },
+          "description": "Derived from the licence: allowed | allowed with attribution | non-commercial research only | not cleared | check terms."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/split_cell",
+          "name": "split_cell",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "split_cell"
+            }
+          },
+          "description": "2-degree cell id used for the split."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/split",
+          "name": "split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "split"
+            }
+          },
+          "description": "train | val | test | unassigned (no coordinates)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/bold_url",
+          "name": "bold_url",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "bold_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/bin_url",
+          "name": "bin_url",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "bin_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/gbif_url",
+          "name": "gbif_url",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "gbif_url"
+            }
+          },
+          "description": "GBIF occurrence page."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/has_sequence",
+          "name": "has_sequence",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "has_sequence"
+            }
+          },
+          "description": "Whether a sequence is present."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sequences/bold_source",
+          "name": "bold_source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sequences-file"
+            },
+            "extract": {
+              "column": "bold_source"
+            }
+          }
+        }
+      ],
+      "key": {
+        "@id": "sequences/sequence_id"
+      }
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "taxa",
+      "name": "taxa",
+      "description": "Species (COL XR keys) and BINs with their COL XR placement; bin_above_species marks BINs that COL XR places at genus level or higher.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "taxa/kind",
+          "name": "kind",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "taxa-file"
+            },
+            "extract": {
+              "column": "kind"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "taxa/taxon_id",
+          "name": "taxon_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "taxa-file"
+            },
+            "extract": {
+              "column": "taxon_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "taxa/name",
+          "name": "name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "taxa-file"
+            },
+            "extract": {
+              "column": "name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "taxa/colxr_parent",
+          "name": "colxr_parent",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "taxa-file"
+            },
+            "extract": {
+              "column": "colxr_parent"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "taxa/genus",
+          "name": "genus",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "taxa-file"
+            },
+            "extract": {
+              "column": "genus"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "taxa/family",
+          "name": "family",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "taxa-file"
+            },
+            "extract": {
+              "column": "family"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "taxa/n_recordings",
+          "name": "n_recordings",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "taxa-file"
+            },
+            "extract": {
+              "column": "n_recordings"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "taxa/n_sequences",
+          "name": "n_sequences",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "taxa-file"
+            },
+            "extract": {
+              "column": "n_sequences"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "taxa/bins",
+          "name": "bins",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "taxa-file"
+            },
+            "extract": {
+              "column": "bins"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "taxa/bin_above_species",
+          "name": "bin_above_species",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "taxa-file"
+            },
+            "extract": {
+              "column": "bin_above_species"
+            }
+          },
+          "description": "True when COL XR places this BIN above species level (species_key is null)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "taxa/verbatim_names",
+          "name": "verbatim_names",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "taxa-file"
+            },
+            "extract": {
+              "column": "verbatim_names"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "pairs",
+      "name": "pairs",
+      "description": "Typed links between records. level 1 same_organism, 2 possibly_same_event (same-species recordings, same recordist/date, <=1 km), 3 same_haplotype, 4 same_bin, 5 same_species_nearby (recording x BOLD record, <=500 km). distance_km, years_apart, days_apart kept as numbers.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/pair_id",
+          "name": "pair_id",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "pair_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/a_id",
+          "name": "a_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "a_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/a_type",
+          "name": "a_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "a_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/b_id",
+          "name": "b_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "b_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/b_type",
+          "name": "b_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "b_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/level",
+          "name": "level",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "level"
+            }
+          },
+          "description": "Alignment level 1 (strongest) .. 5."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/level_name",
+          "name": "level_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "level_name"
+            }
+          },
+          "description": "same_organism | possibly_same_event | same_haplotype | same_bin | same_species_nearby."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/species_key",
+          "name": "species_key",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "species_key"
+            }
+          },
+          "description": "Catalogue of Life XR species key (as interpreted by GBIF)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/distance_km",
+          "name": "distance_km",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "distance_km"
+            }
+          },
+          "description": "Great-circle distance between the two records."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/years_apart",
+          "name": "years_apart",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "years_apart"
+            }
+          },
+          "description": "Absolute difference in collection/recording year."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/days_apart",
+          "name": "days_apart",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "days_apart"
+            }
+          },
+          "description": "Absolute difference in dates (days)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/same_bin",
+          "name": "same_bin",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "same_bin"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/same_hash",
+          "name": "same_hash",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "same_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/taxonomy_dependent",
+          "name": "taxonomy_dependent",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "taxonomy_dependent"
+            }
+          },
+          "description": "True when the link relies on a BIN that COL XR places above species."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/bin",
+          "name": "bin",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "bin"
+            }
+          },
+          "description": "BOLD BIN (BOLD:XXX0000)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "pairs/cross_split",
+          "name": "cross_split",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "pairs-file"
+            },
+            "extract": {
+              "column": "cross_split"
+            }
+          },
+          "description": "True when the two records fall in different splits (drop for leakage-free evaluation)."
+        }
+      ],
+      "key": {
+        "@id": "pairs/pair_id"
+      }
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "site_evidence",
+      "name": "site_evidence",
+      "description": "Species x 1-degree cell: number of recordings and BOLD records, last year of each, evidence = both | sound_only | dna_only.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "site_evidence/species_key",
+          "name": "species_key",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "site_evidence-file"
+            },
+            "extract": {
+              "column": "species_key"
+            }
+          },
+          "description": "Catalogue of Life XR species key (as interpreted by GBIF)."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "site_evidence/species",
+          "name": "species",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "site_evidence-file"
+            },
+            "extract": {
+              "column": "species"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "site_evidence/cell_1deg",
+          "name": "cell_1deg",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "site_evidence-file"
+            },
+            "extract": {
+              "column": "cell_1deg"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "site_evidence/n_recordings",
+          "name": "n_recordings",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "site_evidence-file"
+            },
+            "extract": {
+              "column": "n_recordings"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "site_evidence/n_sequences",
+          "name": "n_sequences",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "site_evidence-file"
+            },
+            "extract": {
+              "column": "n_sequences"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "site_evidence/last_recording_year",
+          "name": "last_recording_year",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "site_evidence-file"
+            },
+            "extract": {
+              "column": "last_recording_year"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "site_evidence/last_sequence_year",
+          "name": "last_sequence_year",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "site_evidence-file"
+            },
+            "extract": {
+              "column": "last_sequence_year"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "site_evidence/evidence",
+          "name": "evidence",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "site_evidence-file"
+            },
+            "extract": {
+              "column": "evidence"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "splits",
+      "name": "splits",
+      "description": "Geographic block split (2-degree cells, hashed 80/10/10) for recordings and BOLD records; use to avoid spatial leakage.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "splits/id",
+          "name": "id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "splits-file"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "splits/type",
+          "name": "type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "splits-file"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "splits/split_cell",
+          "name": "split_cell",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "splits-file"
+            },
+            "extract": {
+              "column": "split_cell"
+            }
+          },
+          "description": "2-degree cell id used for the split."
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "splits/split",
+          "name": "split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "splits-file"
+            },
+            "extract": {
+              "column": "split"
+            }
+          },
+          "description": "train | val | test | unassigned (no coordinates)."
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "qc_issues",
+      "name": "qc_issues",
+      "description": "Data-quality conflicts found while linking (e.g. one catalogue number used for different genera).",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "qc_issues/issue",
+          "name": "issue",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "qc_issues-file"
+            },
+            "extract": {
+              "column": "issue"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_issues/a_id",
+          "name": "a_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "qc_issues-file"
+            },
+            "extract": {
+              "column": "a_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_issues/b_id",
+          "name": "b_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "qc_issues-file"
+            },
+            "extract": {
+              "column": "b_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_issues/institution",
+          "name": "institution",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "qc_issues-file"
+            },
+            "extract": {
+              "column": "institution"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_issues/catalog_number",
+          "name": "catalog_number",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "qc_issues-file"
+            },
+            "extract": {
+              "column": "catalog_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_issues/a_species",
+          "name": "a_species",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "qc_issues-file"
+            },
+            "extract": {
+              "column": "a_species"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_issues/b_species",
+          "name": "b_species",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "qc_issues-file"
+            },
+            "extract": {
+              "column": "b_species"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_issues/a_bin",
+          "name": "a_bin",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "qc_issues-file"
+            },
+            "extract": {
+              "column": "a_bin"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_issues/b_bin",
+          "name": "b_bin",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "qc_issues-file"
+            },
+            "extract": {
+              "column": "b_bin"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
