@@ -1,0 +1,300 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      },
+      "about": {
+        "@id": "./"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "xeno-canto x BOLD, Argentina: linked bird sound and DNA-barcode records (v0.1)",
+      "description": "Integration dataset linking xeno-canto bird sound recordings from Argentina with BOLD DNA-barcode records (via GBIF) of the same species, BIN, haplotype or specimen. Tables of recordings, BOLD records (with COI sequences where available), taxa (with BIN placement under the Catalogue of Life XR), typed pairs with alignment levels and continuous distance/time, site-level evidence, geographic splits and QC issues. Audio is referenced by URL; embeddings (Perch v2 for audio, DNABERT-S for DNA) are produced by the included scripts.",
+      "version": "0.1.0",
+      "datePublished": "2026-11-28",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "keywords": [
+        "bioacoustics",
+        "DNA barcoding",
+        "BOLD",
+        "xeno-canto",
+        "GBIF",
+        "multimodal",
+        "record linkage",
+        "birds",
+        "Argentina"
+      ],
+      "hasPart": [
+        {
+          "@id": "data/recordings.parquet"
+        },
+        {
+          "@id": "data/sequences.parquet"
+        },
+        {
+          "@id": "data/taxa.parquet"
+        },
+        {
+          "@id": "data/pairs.parquet"
+        },
+        {
+          "@id": "data/site_evidence.parquet"
+        },
+        {
+          "@id": "data/splits.parquet"
+        },
+        {
+          "@id": "data/qc_issues.parquet"
+        },
+        {
+          "@id": "croissant.json"
+        },
+        {
+          "@id": "README.md"
+        },
+        {
+          "@id": "QC_ISSUES.md"
+        },
+        {
+          "@id": "build_report.json"
+        },
+        {
+          "@id": "scripts/build.py"
+        },
+        {
+          "@id": "scripts/make_metadata.py"
+        },
+        {
+          "@id": "scripts/qc_report.py"
+        },
+        {
+          "@id": "scripts/embed_audio.py"
+        },
+        {
+          "@id": "scripts/embed_dna.py"
+        }
+      ],
+      "isBasedOn": [
+        {
+          "@id": "https://doi.org/10.15468/dl.nwn6uw"
+        },
+        {
+          "@id": "https://doi.org/10.15468/dl.m2gawa"
+        }
+      ],
+      "mentions": [
+        {
+          "@id": "#build"
+        }
+      ]
+    },
+    {
+      "@id": "croissant.json",
+      "@type": "File",
+      "name": "Croissant metadata",
+      "encodingFormat": "application/ld+json",
+      "conformsTo": {
+        "@id": "http://mlcommons.org/croissant/1.0"
+      }
+    },
+    {
+      "@id": "README.md",
+      "@type": "File",
+      "name": "Datacard",
+      "encodingFormat": "text/markdown"
+    },
+    {
+      "@id": "QC_ISSUES.md",
+      "@type": "File",
+      "name": "QC issues with notes and links (from data/qc_issues.parquet)",
+      "encodingFormat": "text/markdown"
+    },
+    {
+      "@id": "build_report.json",
+      "@type": "File",
+      "name": "Build report (counts, parameters)",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@id": "#build",
+      "@type": "CreateAction",
+      "name": "Build xc-bold-argentina",
+      "endTime": "2026-11-28 11:38",
+      "instrument": [
+        {
+          "@id": "scripts/build.py"
+        },
+        {
+          "@id": "#colxr"
+        }
+      ],
+      "object": [
+        {
+          "@id": "https://doi.org/10.15468/dl.nwn6uw"
+        },
+        {
+          "@id": "https://doi.org/10.15468/dl.m2gawa"
+        }
+      ],
+      "result": [
+        {
+          "@id": "data/recordings.parquet"
+        },
+        {
+          "@id": "data/sequences.parquet"
+        },
+        {
+          "@id": "data/taxa.parquet"
+        },
+        {
+          "@id": "data/pairs.parquet"
+        },
+        {
+          "@id": "data/site_evidence.parquet"
+        },
+        {
+          "@id": "data/splits.parquet"
+        },
+        {
+          "@id": "data/qc_issues.parquet"
+        }
+      ]
+    },
+    {
+      "@id": "#colxr",
+      "@type": "Dataset",
+      "name": "Catalogue of Life Extended Release (as used by GBIF, checklistKey 7ddf754f-d193-4cc9-b351-99906754a03b)"
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "@type": "CreativeWork",
+      "name": "CC BY-NC 4.0 (most restrictive licence of the source records; per-record licences in the tables)"
+    },
+    {
+      "@id": "data/recordings.parquet",
+      "@type": "File",
+      "name": "recordings.parquet",
+      "description": "xeno-canto recordings in Argentina (one row per recording); audio and spectrogram by URL.",
+      "encodingFormat": "application/x-parquet",
+      "contentSize": "972432"
+    },
+    {
+      "@id": "data/sequences.parquet",
+      "@type": "File",
+      "name": "sequences.parquet",
+      "description": "BOLD records near Argentina (one row per BOLD process ID); one sequence per record (COI-5P preferred) where the download carried it (has_sequence).",
+      "encodingFormat": "application/x-parquet",
+      "contentSize": "556493"
+    },
+    {
+      "@id": "data/taxa.parquet",
+      "@type": "File",
+      "name": "taxa.parquet",
+      "description": "Species (COL XR keys) and BINs with their COL XR placement; bin_above_species marks BINs that COL XR places at genus level or higher.",
+      "encodingFormat": "application/x-parquet",
+      "contentSize": "49143"
+    },
+    {
+      "@id": "data/pairs.parquet",
+      "@type": "File",
+      "name": "pairs.parquet",
+      "description": "Typed links between records. level 1 same_organism, 2 possibly_same_event (same-species recordings, same recordist/date, <=1 km), 3 same_haplotype, 4 same_bin, 5 same_species_nearby (recording x BOLD record, <=500 km). distance_km, years_apart, days_apart kept as numbers.",
+      "encodingFormat": "application/x-parquet",
+      "contentSize": "944635"
+    },
+    {
+      "@id": "data/site_evidence.parquet",
+      "@type": "File",
+      "name": "site_evidence.parquet",
+      "description": "Species x 1-degree cell: number of recordings and BOLD records, last year of each, evidence = both | sound_only | dna_only.",
+      "encodingFormat": "application/x-parquet",
+      "contentSize": "52335"
+    },
+    {
+      "@id": "data/splits.parquet",
+      "@type": "File",
+      "name": "splits.parquet",
+      "description": "Geographic block split (2-degree cells, hashed 80/10/10) for recordings and BOLD records; use to avoid spatial leakage.",
+      "encodingFormat": "application/x-parquet",
+      "contentSize": "68109"
+    },
+    {
+      "@id": "data/qc_issues.parquet",
+      "@type": "File",
+      "name": "qc_issues.parquet",
+      "description": "Data-quality conflicts found while linking (e.g. one catalogue number used for different genera).",
+      "encodingFormat": "application/x-parquet",
+      "contentSize": "3004"
+    },
+    {
+      "@id": "scripts/build.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "build.py",
+      "programmingLanguage": "Python",
+      "description": "Builds all tables from unzipped GBIF downloads (DuckDB)."
+    },
+    {
+      "@id": "scripts/make_metadata.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "make_metadata.py",
+      "programmingLanguage": "Python",
+      "description": "Writes croissant.json and this RO-Crate."
+    },
+    {
+      "@id": "scripts/qc_report.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "qc_report.py",
+      "programmingLanguage": "Python",
+      "description": "Writes QC_ISSUES.md from data/qc_issues.parquet."
+    },
+    {
+      "@id": "scripts/embed_audio.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "embed_audio.py",
+      "programmingLanguage": "Python",
+      "description": "Perch v2 / BirdNET audio embeddings via perch-hoplite (run by the user)."
+    },
+    {
+      "@id": "scripts/embed_dna.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "embed_dna.py",
+      "programmingLanguage": "Python",
+      "description": "DNABERT-S embeddings of COI sequences (zhihan1996/DNABERT-S; run by the user)."
+    },
+    {
+      "@id": "https://doi.org/10.15468/dl.nwn6uw",
+      "@type": "Dataset",
+      "name": "GBIF occurrence download 10.15468/dl.nwn6uw",
+      "identifier": "https://doi.org/10.15468/dl.nwn6uw"
+    },
+    {
+      "@id": "https://doi.org/10.15468/dl.m2gawa",
+      "@type": "Dataset",
+      "name": "GBIF occurrence download 10.15468/dl.m2gawa",
+      "identifier": "https://doi.org/10.15468/dl.m2gawa"
+    }
+  ]
+}
